@@ -167,7 +167,7 @@ def main():
     # ---- training loop
     best, best_epoch = -np.inf, None
     with open(run_dir / "log.csv", "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=LOG_FIELDS)
+        writer = csv.DictWriter(f, fieldnames=LOG_FIELDS, lineterminator="\n")
         writer.writeheader()
         for epoch in range(1, args.epochs + 1):
             t0 = time.time()
