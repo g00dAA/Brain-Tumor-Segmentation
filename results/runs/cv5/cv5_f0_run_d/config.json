@@ -1,0 +1,74 @@
+{
+  "run": "cv5_f0_run_d",
+  "split_seed": 42,
+  "split": "splits/cv5_seed42_fold0.json",
+  "seed": 42,
+  "model": {
+    "name": "unet",
+    "base": 20
+  },
+  "C": 32,
+  "standard_mlp": false,
+  "drop_path": 0.0,
+  "unet_base": 20,
+  "pipeline": "fixed",
+  "loss": "bce_dice",
+  "optimizer": "adamw",
+  "lr": 0.001,
+  "weight_decay": 0.05,
+  "schedule": "cosine",
+  "warmup_epochs": 1.0,
+  "epochs": 60,
+  "patience": 15,
+  "batch_size": 16,
+  "amp": false,
+  "select_metric": "patient_dice",
+  "tune_threshold": false,
+  "max_batches": null,
+  "num_workers": 4,
+  "n_params": 3034141,
+  "split_sha256": "59eb1a33cbf2efbbc7fa57861eafe1bbc7901d26bc0e959433fc8d6b5a836c2b",
+  "split_summary": {
+    "train": {
+      "patients": 72,
+      "slices": 2517,
+      "tumor_slices": 906,
+      "tumor_pixel_fraction": 0.010536105944421682
+    },
+    "val": {
+      "patients": 16,
+      "slices": 616,
+      "tumor_slices": 207,
+      "tumor_pixel_fraction": 0.010530546114042208
+    },
+    "test": {
+      "patients": 22,
+      "slices": 796,
+      "tumor_slices": 260,
+      "tumor_pixel_fraction": 0.00936920319370289
+    }
+  },
+  "input_norm": {
+    "mean": [
+      0.0934114472177887,
+      0.08499876174120012,
+      0.09159700024376984
+    ],
+    "std": [
+      0.13552849984938697,
+      0.12389850249183568,
+      0.13258405332408418
+    ]
+  },
+  "git": {
+    "commit": "c4622ae41f410118184f42d84b839293f1b282da",
+    "branch": "improvements",
+    "dirty": true
+  },
+  "env": {
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "device": "NVIDIA GeForce GTX 1660 Ti",
+    "time": "2026-12-10T17:16:07"
+  }
+}
