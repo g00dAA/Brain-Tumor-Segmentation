@@ -1,0 +1,5 @@
+{
+  "best_epoch": 31,
+  "last_epoch": 46,
+  "best_val_patient_dice": 0.6877141164204932
+}
