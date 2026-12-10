@@ -110,6 +110,31 @@ def make_patient_split(patients, seed: int, fractions=(0.70, 0.15, 0.15)) -> dic
     }
 
 
+def make_cv_splits(patients, seed: int, k: int = 5, val_fraction: float = 0.15) -> list[dict]:
+    """k-fold cross-validation by patient: the shuffled patients are cut into k test folds; for each
+    fold, the other patients are split into train and val (val_fraction of all patients)."""
+    unique = np.array(sorted(set(patients)))
+    folds = np.array_split(unique[np.random.default_rng(seed).permutation(len(unique))], k)
+    n_val = round(val_fraction * len(unique))
+    splits = []
+    for i in range(k):
+        rest = np.concatenate([f for j, f in enumerate(folds) if j != i])
+        rest = rest[np.random.default_rng([seed, i]).permutation(len(rest))]
+        splits.append({
+            "seed": seed,
+            "cv": {"k": k, "fold": i},
+            "val_fraction": val_fraction,
+            "train": sorted(rest[n_val:].tolist()),
+            "val": sorted(rest[:n_val].tolist()),
+            "test": sorted(folds[i].tolist()),
+        })
+    return splits
+
+
+def cv_split_path(seed: int, k: int, fold: int) -> Path:
+    return SPLIT_DIR / f"cv{k}_seed{seed}_fold{fold}.json"
+
+
 def make_slice_split(patients, slices, seed: int, fractions=(0.70, 0.15, 0.15)) -> dict:
     """Random slice-level split, like the original notebook's train_test_split. It LEAKS patients
     across parts; it exists only to show how much that inflates the metrics."""

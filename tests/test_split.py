@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.data import make_patient_split, make_slice_split, split_indices
+from src.data import make_cv_splits, make_patient_split, make_slice_split, split_indices
 
 
 def _toy():
@@ -27,3 +27,15 @@ def test_slice_split_covers_every_slice_once():
     ix = split_indices(patients, s, slices)
     assert sorted(np.concatenate(list(ix.values())).tolist()) == list(range(len(patients)))
     assert (len(ix["train"]), len(ix["val"]), len(ix["test"])) == (70, 15, 15)
+
+
+def test_cv_folds_test_every_patient_once():
+    patients, slices = _toy()
+    folds = make_cv_splits(patients, seed=1, k=5, val_fraction=0.15)
+    assert folds == make_cv_splits(patients, seed=1, k=5, val_fraction=0.15)
+    tested = sorted(p for f in folds for p in f["test"])
+    assert tested == sorted(set(patients))
+    for f in folds:
+        assert (len(f["train"]), len(f["val"]), len(f["test"])) == (13, 3, 4)
+        ix = split_indices(patients, f, slices)  # asserts no patient overlap between parts
+        assert sum(len(v) for v in ix.values()) == len(patients)
