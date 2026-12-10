@@ -1,0 +1,58 @@
+{
+  "run": "baseline_a_slicesplit",
+  "split_seed": 42,
+  "split": "splits/slice_split_seed42.json",
+  "seed": 42,
+  "model": {
+    "name": "swin_unet"
+  },
+  "pipeline": "original",
+  "loss": "bce",
+  "optimizer": "adam",
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "schedule": "none",
+  "warmup_epochs": 0.0,
+  "epochs": 10,
+  "patience": 0,
+  "batch_size": 16,
+  "amp": false,
+  "select_metric": "patient_dice",
+  "tune_threshold": false,
+  "max_batches": null,
+  "num_workers": 0,
+  "n_params": 3051673,
+  "split_sha256": "51f77d1ef36e58a10cd49d681c643c79ec219944558270228baab824244bf750",
+  "split_summary": {
+    "train": {
+      "patients": 110,
+      "slices": 2750,
+      "tumor_slices": 962,
+      "tumor_pixel_fraction": 0.010220281427556818
+    },
+    "val": {
+      "patients": 110,
+      "slices": 589,
+      "tumor_slices": 211,
+      "tumor_pixel_fraction": 0.010944359978512308
+    },
+    "test": {
+      "patients": 108,
+      "slices": 590,
+      "tumor_slices": 200,
+      "tumor_pixel_fraction": 0.010020472639698094
+    }
+  },
+  "input_norm": null,
+  "git": {
+    "commit": "eb2b7269889bfcbc7730cdc873482c6d4991311d",
+    "branch": "improvements",
+    "dirty": true
+  },
+  "env": {
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "device": "NVIDIA GeForce GTX 1660 Ti",
+    "time": "2026-12-10T14:40:37"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "run": "baseline_a",
+  "part": "test",
+  "split": "splits/patient_split_seed42.json",
+  "checkpoint_epoch": 7,
+  "threshold": 0.5,
+  "eval_resolution": "256x256 (native); logits upsampled bilinearly from 224x224",
+  "bce_loss": 0.02821623608469963,
+  "global_dice": 0.3869196814562002,
+  "global_iou": 0.23986386605069365,
+  "patient_dice": 0.3363731003005223,
+  "patient_iou": 0.24908642942447076,
+  "pos_slice_dice": 0.27031337792975,
+  "empty_fp_rate": 0.07272727272727272,
+  "n_patients": 17,
+  "n_slices": 600,
+  "n_pos_slices": 215,
+  "n_empty_slices": 385,
+  "per_patient_dice": {
+    "TCGA_CS_6186_20000601": 0.1195457262402869,
+    "TCGA_CS_6666_20011109": 0.031451162517268746,
+    "TCGA_CS_6667_20011105": 0.4027491408934708,
+    "TCGA_CS_6668_20011025": 0.0,
+    "TCGA_DU_5853_19950823": 0.8246055723397113,
+    "TCGA_DU_5871_19941206": 0.6133427213518746,
+    "TCGA_DU_7014_19860618": 0.47364758127768636,
+    "TCGA_DU_7018_19911220": 0.0026064645751598496,
+    "TCGA_DU_7300_19910814": 0.0,
+    "TCGA_DU_8162_19961029": 0.4613480578827113,
+    "TCGA_DU_8168_19970503": 0.154416901544169,
+    "TCGA_FG_6688_20020215": 0.0,
+    "TCGA_FG_6689_20020326": 0.6337671412350424,
+    "TCGA_FG_6690_20020226": 0.3853586027499071,
+    "TCGA_HT_7475_19970918": 0.8590308370044053,
+    "TCGA_HT_7879_19981009": 0.0,
+    "TCGA_HT_7884_19980913": 0.7564727954971857
+  },
+  "git": {
+    "commit": "eb2b7269889bfcbc7730cdc873482c6d4991311d",
+    "branch": "improvements",
+    "dirty": true
+  },
+  "env": {
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "device": "NVIDIA GeForce GTX 1660 Ti",
+    "time": "2026-12-10T14:31:48"
+  },
+  "eval_seconds": 3.4
+}
